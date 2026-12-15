@@ -55,6 +55,7 @@ If you work in XR, spatial computing or gesture design, these are the parts you 
 | --- | --- |
 | `kamehameha.js` | The full experience in one Scenery script |
 | `shaders/ring_glow.metal` | The glow on the charge ring and the rings that pulse out of your hands |
+| `shaders/light_tube_glow.metal`, `shaders/acid_light_tubes.metal` | Extras: two shaders from Dance Spirits, not needed for the Kamehameha |
 | `sfx/` | 11 sounds: gather, charge, hold, blast, beam, beam end and 5 chimes |
 | `sfx_gen.py` | Generates those sounds in plain Python, with nothing to install |
 | `media/` | The demo clip and GIF |
@@ -121,7 +122,7 @@ Add a **Run Script** action to an event that runs once, when the experience star
 
 ## Licence
 
-The code and sounds are available under the [MIT Licence](LICENSE).
+The code, shaders and sounds are available under the [MIT Licence](LICENSE).
 
 This is an unofficial fan project. Dragon Ball and the Kamehameha belong to their respective owners, who are not affiliated with this project and have not endorsed it. The licence does not cover the name.
 
