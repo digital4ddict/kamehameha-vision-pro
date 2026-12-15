@@ -54,6 +54,7 @@ If you work in XR, spatial computing or gesture design, these are the parts you 
 | File | What it is |
 | --- | --- |
 | `kamehameha.js` | The full experience in one Scenery script |
+| Particle effects (inside `kamehameha.js`) | [Streaks](kamehameha.js#L644) that gather into your hands, a [burst](kamehameha.js#L731) of sparks when you fire, and [glowing dots](kamehameha.js#L741) that fill the room |
 | `shaders/ring_glow.metal` | The glow on the charge ring and the rings that pulse out of your hands |
 | `sfx/` | 11 sounds: gather, charge, hold, blast, beam, beam end and 5 chimes |
 | `sfx_gen.py` | Generates those sounds in plain Python, with nothing to install |
