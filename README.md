@@ -2,7 +2,7 @@
 
 wrists together. pull back to your hip. charge. push.
 
-a beam comes out of your hands and you can bend it while it fires.
+a beam comes out of your hands, and when you move them around, the beam moves too.
 
 ![Two hands pushed forward with wrists together, firing a bright cyan energy beam on Apple Vision Pro, with HAAAA! floating above](media/kamehameha.gif)
 
@@ -12,22 +12,18 @@ i vibe coded this on a sunday afternoon with Claude plugged into Scenery's MCP b
 
 ## how to do a kamehameha
 
-it's all hand positions. get into each one and the next word pops up in front of you.
+your hands do everything. a little guide and the words pop up in front of you as you go, so you always know what's next.
 
-| | get into this position | what pops up |
+| | do this | what happens |
 | --- | --- | --- |
-| 1 | both hands out in front, wrists together | **KA!** |
-| 2 | both hands back at one hip, cupped like you're holding a ball | **ME!** |
-| 3 | hold them there while it charges (about 4 seconds) | **HA! ME!** |
-| 4 | push both hands forward | **HAAAA!** |
+| **start it** | put both hands out in front, wrists together | **KA!** pops up and light starts streaming into your hands |
+| **charge it** | pull both hands back to one hip, cupped like you're holding a ball, and hold for about 4 seconds | **ME! HA! ME!** the ball of energy grows and the charge bar fills up |
+| **let it go** | push both hands forward | **HAAAA!** the beam fires out of your hands |
+| **aim it** | move your hands around while it fires | the beam moves around with them, and bends if you swing it |
+
+spread your hands a little for a bigger wave. drop them to stop.
 
 you don't have to shout, it's not listening. but you're very much invited to.
-
-While it fires:
-
-- move your hands to bend the beam
-- spread them a little for a bigger wave
-- drop them to stop
 
 Too slow to reach your hip, or hold the full charge too long, and it resets to KA.
 
