@@ -11,7 +11,9 @@
 // While it fires, move your hands to bend the beam; drop or open your hands to stop it.
 // Light streams into your hands as you go, anime lines build with the charge, the wave fires with a
 // shockwave and speed lines, and your surroundings darken (on Apple Vision Pro) while it fires.
-// Without hand tracking (Mac or iPhone Preview) the guide plays a demo of the whole move.
+// Apple Vision Pro only: it needs the headset's hand tracking. The demo hands further down were for testing
+// in Scenery's preview. They don't work on iPhone, or properly on Mac.
+// The darkening itself is Scenery's own surroundings effect; this script only triggers it.
 
 // ---- Set these up first --------------------------------------------------------------------------
 // These IDs belong to your own Scenery project, so nothing glows, plays or dims until you fill them in.

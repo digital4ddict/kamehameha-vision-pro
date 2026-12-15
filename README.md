@@ -17,7 +17,7 @@ your hands do everything. a little guide and the words pop up in front of you as
 | | do this | what happens |
 | --- | --- | --- |
 | **start it** | put both hands out in front, wrists together | **KA!** pops up and light starts streaming into your hands |
-| **charge it** | pull both hands back to one hip, cupped like you're holding a ball, and hold for about 4 seconds | **ME! HA! ME!** the ball of energy grows and the charge bar fills up |
+| **charge it** | pull both hands back to one hip, cupped like you're holding a ball, and hold for about 4 seconds | **ME! HA! ME!** the ball of energy grows, the charge bar fills up and the room around you gets darker |
 | **let it go** | push both hands forward | **HAAAA!** the beam fires out of your hands |
 | **aim it** | move your hands around while it fires | the beam moves around with them, and bends if you swing it |
 
@@ -27,7 +27,7 @@ you don't have to shout, it's not listening. but you're very much invited to.
 
 Too slow to reach your hip, or hold the full charge too long, and it resets to KA.
 
-No Vision Pro? Open it in Scenery's preview on a Mac or iPhone and it plays a demo of the whole move on a loop.
+**Apple Vision Pro only.** once it's set up (below), load it up on the headset and it plays. it doesn't work on iPhone, and it doesn't work properly on Mac.
 
 ## what's in here
 
@@ -45,7 +45,7 @@ It won't run straight from the download. The script points at materials, sounds 
 You need:
 
 - [Scenery](https://scenery.app). Scripting and custom materials may need a paid plan, so check [their FAQ](https://scenery.app/faq) first.
-- an Apple Vision Pro for the real gestures. Scenery's hand tracking is Vision Pro only.
+- an Apple Vision Pro. It's the only place this works, because it needs the headset's hand tracking.
 
 ### 1. Make four materials
 
@@ -65,6 +65,8 @@ Upload the files in `sfx/` to your Scenery asset library and paste their IDs int
 The charge sound is 2.4 seconds and the charge takes 3.6, so there's a short gap near the end. Set `CHARGE_TIME` to 2.4, or make the sound longer in `sfx_gen.py`.
 
 ### 3. Make the room go dark (optional)
+
+The background gets darker as you charge. That effect is built into Scenery, not something the code draws. The script only tells Scenery when to go darker.
 
 Make seven custom events, each with a [Set Surroundings Effect](https://scenery.app/docs/editor/actions/experience.html) action. The first is 0% (normal) and the last is 85%, with the others stepping up in between. Paste their IDs into `DIM_EVENTS`.
 
