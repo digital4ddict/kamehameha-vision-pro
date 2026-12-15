@@ -12,12 +12,16 @@ i vibe coded this on a sunday afternoon with Claude plugged into Scenery's MCP b
 
 ## how to do a kamehameha
 
-| | what you shout | what you do |
+it's all hand positions. get into each one and the next word pops up in front of you.
+
+| | get into this position | what pops up |
 | --- | --- | --- |
-| 1 | **KA** | both hands out in front, wrists together |
-| 2 | **ME** | pull both hands back to one hip, cupped like you're holding a ball |
-| 3 | **HA ME** | hold them there while it charges (about 4 seconds) |
-| 4 | **HAAAA** | push both hands forward |
+| 1 | both hands out in front, wrists together | **KA!** |
+| 2 | both hands back at one hip, cupped like you're holding a ball | **ME!** |
+| 3 | hold them there while it charges (about 4 seconds) | **HA! ME!** |
+| 4 | push both hands forward | **HAAAA!** |
+
+you don't have to shout, it's not listening. but you're very much invited to.
 
 While it fires:
 
