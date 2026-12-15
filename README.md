@@ -44,6 +44,7 @@ Too slow to reach your hip, or hold the full charge too long, and it resets to K
 | `kamehameha.js` | the whole thing, one Scenery script |
 | `sfx/` | 11 sounds: gather, charge, hold, blast, beam, beam end and 5 chimes |
 | `media/` | the demo clip and GIF |
+| `shaders/ring_glow.metal` | the glow on the rings that pulse out of your hands |
 | `sfx_gen.py` | makes those sounds from scratch with plain Python, nothing to install |
 
 ## build your own
@@ -66,7 +67,9 @@ You need:
 | `BEAM_CORE_MAT` | pale electric blue, glowing |
 | `RING_MAT` | the pulses that ripple out of your hands |
 
-In my build `RING_MAT` is a custom shader. It isn't in this repo, so use the same ID as `ENERGY_MAT` to start with. If you write your own shader, `uv0.x` runs around the ring and the script feeds a `pulse` parameter from a scene variable called `ringPulse`.
+`RING_MAT` is a custom shader. Make a custom shader material in Scenery, use the code in [`shaders/ring_glow.metal`](shaders/ring_glow.metal), and give it one float parameter called `pulse`, set to 0.
+
+Heads up: that shader is a rebuild made to match the clip, not the exact one from my project, and it hasn't been tested on the headset yet. If it gives you trouble, use the same ID as `ENERGY_MAT` and the rings will just be plain blue.
 
 ### 2. Add the sounds
 

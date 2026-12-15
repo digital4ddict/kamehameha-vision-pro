@@ -23,7 +23,7 @@
 const CORE_MAT = 'YOUR_CORE_MATERIAL_ID';             // near-white: the ball, the hand source, a shockwave
 const ENERGY_MAT = 'YOUR_ENERGY_MATERIAL_ID';         // electric blue: strands, streaks, most of the glow
 const BEAM_CORE_MAT = 'YOUR_BEAM_CORE_MATERIAL_ID';   // pale electric blue, so the beam reads blue rather than white
-const RING_MAT = 'YOUR_RING_MATERIAL_ID';             // the pulses round your hands (custom shader, or reuse ENERGY_MAT's ID)
+const RING_MAT = 'YOUR_RING_MATERIAL_ID';             // the pulses round your hands (shaders/ring_glow.metal, or reuse ENERGY_MAT's ID)
 
 // Sounds: upload the files in sfx/ to your Scenery asset library, then paste their asset IDs here.
 const SFX = {
