@@ -12,7 +12,7 @@ It's a mixed reality experience for visionOS, controlled entirely by hand tracki
 
 ## Try it on your Vision Pro
 
-**[Open it in Scenery](https://scnry.app/VVH0V6C8H8b)** on your headset and pick **Kamehameha Wave** from the menu. There's nothing to set up. You only need the free [Scenery app](https://apps.apple.com/app/id6472496817).
+**[Open it in Scenery](https://scnry.app/VVH0V6C8H8b)** on your headset and pick **Kamehameha Wave** from the menu. The other experiment in there is Dance Spirits, a light show you shape with your hands. There's nothing to set up. You only need the free [Scenery app](https://apps.apple.com/app/id6472496817).
 
 The link may tell you to open it on an iPhone or iPad. Please ignore that, as this only works on Apple Vision Pro.
 
