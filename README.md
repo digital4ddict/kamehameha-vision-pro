@@ -6,7 +6,7 @@ a beam comes out of your hands and you can bend it while it fires.
 
 ![Two hands pushed forward with wrists together, firing a bright cyan energy beam on Apple Vision Pro, with HAAAA! floating above](media/kamehameha.gif)
 
-**[watch the full thing with sound](media/kamehameha-demo.mp4)** (18 seconds, recorded on my Vision Pro)
+**[grab the full clip with sound](https://github.com/digital4ddict/kamehameha-vision-pro/raw/main/media/kamehameha-demo.mp4)** (mp4, 18 seconds, recorded on my Vision Pro)
 
 i vibe coded this on a sunday afternoon with Claude plugged into Scenery's MCP beta. no libraries, no repos, just one script. i'm learning this stuff in public, not a pro dev, so expect some weird bits in the code.
 
