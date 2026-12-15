@@ -45,7 +45,7 @@ If you work in XR, spatial computing or gesture design, these are the parts you 
 
 **Bending the beam.** Every frame, a new piece of beam leaves your hands in the direction you're aiming and keeps going that way. Older pieces don't turn, so moving your hands curves the line.
 
-**Drawing the light.** The ball, beam and strands are meshes built in code and rewritten every frame, with no 3D models. The streaks are flat ribbons that always face you, up to 1,400 at once, plus up to 900 small dots. Bloom adds the glow.
+**Drawing the light and particle effects.** The ball, beam and strands are meshes built in code and rewritten every frame, with no 3D models. The particle effects are made the same way: up to 1,400 streaks, which are flat ribbons that always face you, and up to 900 small glowing dots. They stream into your hands as you charge and burst out when you fire. A custom shader lights up the rings, and bloom adds the glow.
 
 **Darkening the room.** This effect is built into Scenery. The script only tells Scenery when to go darker.
 
