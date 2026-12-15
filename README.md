@@ -2,7 +2,9 @@
 
 Put your wrists together, pull back to your hip, charge, and push. An energy beam fires out of your real hands, and when you move them around, the beam moves with you.
 
-It's a mixed reality experience for visionOS, controlled entirely by hand tracking, with no controllers or buttons. I made it in [Scenery](https://scenery.app) with Claude.
+It's a mixed reality experience for visionOS, controlled entirely by hand tracking, with no controllers or buttons.
+
+**Built with [Scenery](https://scenery.app)**, a tool for creating XR experiences, and Claude.
 
 ![Two hands pushed forward with wrists together, firing a bright cyan energy beam on Apple Vision Pro, with HAAAA! floating above](media/kamehameha.gif)
 
@@ -105,6 +107,11 @@ Add a **Run Script** action to an event that runs once, when the experience star
 | `BEAM_LIFE` | 1.1 s | How long the beam gets (about 24 m) |
 | `BEAM_MAX` | 8 s | The longest it can fire |
 | `setBloom` | Strength 3.2 | How much everything glows |
+
+## Credits
+
+- [Scenery](https://scenery.app) by Amped Labs: the platform this is built in and runs on, including its scripting, hand tracking and the MCP beta
+- [Claude](https://claude.ai) by Anthropic: wrote the code with me
 
 ## Licence
 
