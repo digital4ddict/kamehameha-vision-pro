@@ -1,2 +1,111 @@
-# kamehameha-vision-pro
-do a kamehameha on Apple Vision Pro. charge it at your hip, fire it, bend the beam with your hands. built in Scenery with Claude + Scenery's MCP beta
+# KAMEHAMEHA for Apple Vision Pro
+
+wrists together. pull back to your hip. charge. push.
+
+a beam comes out of your hands and you can bend it while it fires.
+
+![Two hands pushed forward with wrists together, firing a bright cyan energy beam on Apple Vision Pro, with HAAAA! floating above](media/kamehameha.gif)
+
+**[watch the full thing with sound](media/kamehameha-demo.mp4)** (18 seconds, recorded on my Vision Pro)
+
+i vibe coded this on a sunday afternoon with Claude plugged into Scenery's MCP beta. no libraries, no repos, just one script. i'm learning this stuff in public, not a pro dev, so expect some weird bits in the code.
+
+## how to do a kamehameha
+
+| | what you shout | what you do |
+| --- | --- | --- |
+| 1 | **KA** | both hands out in front, wrists together |
+| 2 | **ME** | pull both hands back to one hip, cupped like you're holding a ball |
+| 3 | **HA ME** | hold them there while it charges (about 4 seconds) |
+| 4 | **HAAAA** | push both hands forward |
+
+While it fires:
+
+- move your hands to bend the beam
+- spread them a little for a bigger wave
+- drop them to stop
+
+Too slow to reach your hip, or hold the full charge too long, and it resets to KA.
+
+No Vision Pro? Open it in Scenery's preview on a Mac or iPhone and it plays a demo of the whole move on a loop.
+
+## what's in here
+
+| File | What it is |
+| --- | --- |
+| `kamehameha.js` | the whole thing, one Scenery script |
+| `sfx/` | 11 sounds: gather, charge, hold, blast, beam, beam end and 5 chimes |
+| `media/` | the demo clip and GIF |
+| `sfx_gen.py` | makes those sounds from scratch with plain Python, nothing to install |
+
+## setup
+
+It won't run straight from the download. The script points at materials, sounds and events that live inside a Scenery project, so you make your own and paste in their IDs. They're all grouped at the top of `kamehameha.js` under **Set these up first**.
+
+You need:
+
+- [Scenery](https://scenery.app). Scripting and custom materials may need a paid plan, so check [their FAQ](https://scenery.app/faq) first.
+- an Apple Vision Pro for the real gestures. Scenery's hand tracking is Vision Pro only.
+
+### 1. Make four materials
+
+| In the script | What it should look like |
+| --- | --- |
+| `CORE_MAT` | near-white, glowing |
+| `ENERGY_MAT` | electric blue, glowing |
+| `BEAM_CORE_MAT` | pale electric blue, glowing |
+| `RING_MAT` | the pulses that ripple out of your hands |
+
+In my build `RING_MAT` is a custom shader. It isn't in this repo, so use the same ID as `ENERGY_MAT` to start with. If you write your own shader, `uv0.x` runs around the ring and the script feeds a `pulse` parameter from a scene variable called `ringPulse`.
+
+### 2. Add the sounds
+
+Upload the files in `sfx/` to your Scenery asset library and paste their IDs into `SFX`. Each line says which file it wants.
+
+The charge sound is 2.4 seconds and the charge takes 3.6, so there's a short gap near the end. Set `CHARGE_TIME` to 2.4, or make the sound longer in `sfx_gen.py`.
+
+### 3. Make the room go dark (optional)
+
+Make seven custom events, each with a [Set Surroundings Effect](https://scenery.app/docs/editor/actions/experience.html) action. The first is 0% (normal) and the last is 85%, with the others stepping up in between. Paste their IDs into `DIM_EVENTS`.
+
+Skip this and your room just stays bright.
+
+### 4. Add the script
+
+Add a **Run Script** action to an event that runs once, when the experience starts, and paste in `kamehameha.js`. Don't put it on a render event, because the script starts its own frame loop. [Scenery's scripting guide](https://scenery.app/docs/scripting/guide/getting-started.html) covers the basics.
+
+## things to mess with
+
+| Setting | Now | What it does |
+| --- | --- | --- |
+| `CHARGE_TIME` | 3.6 s | how long the charge takes |
+| `PUSH_WINDOW` | 6 s | how long you can hold a full charge |
+| `BEAM_SPEED` | 22 m/s | how fast the beam travels |
+| `BEAM_LIFE` | 1.1 s | how long the beam gets (about 24 m) |
+| `BEAM_MAX` | 8 s | the longest it can fire |
+| `setBloom` | strength 3.2 | how much everything glows |
+
+## how it works
+
+**Reading your hands.** Each palm is the average of the wrist and the index, middle and little finger knuckles. The script measures how far forward, how low and how far apart your hands are, compared to your head. That's how it knows which step you're on. It also scales to your height, so shorter people can do it too.
+
+**The bend.** Every frame, a new piece of beam leaves your hands in the direction you're aiming and keeps going that way. Older pieces don't turn. Move your hands and the line curves.
+
+**The light.** The ball, beam and strands are all meshes built in code and rewritten every frame. There are no 3D models. The streaks are flat ribbons that always face you, up to 1,400 at once, plus up to 900 tiny dots. Bloom does the rest.
+
+## made with
+
+- [Scenery](https://scenery.app) and its MCP beta
+- Claude
+
+## licence
+
+[MIT](LICENSE) for the code and the sounds. Do what you want with them.
+
+This is an unofficial fan project. Dragon Ball and the Kamehameha belong to their owners, and the licence doesn't cover the name. Not affiliated with or endorsed by them.
+
+---
+
+next: more hand experiments. wish me luck
+
+if you get it running, hmu. [@digital4ddict](https://x.com/digital4ddict) on X, [@digitaladdict](https://instagram.com/digitaladdict) on IG
