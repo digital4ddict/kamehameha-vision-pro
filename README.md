@@ -8,6 +8,14 @@ a beam comes out of your hands, and when you move them around, the beam moves to
 
 **[grab the full clip with sound](https://github.com/digital4ddict/kamehameha-vision-pro/raw/main/media/kamehameha-demo.mp4)** (mp4, 18 seconds, recorded on my Vision Pro)
 
+## try it on your Vision Pro
+
+**[open it in Scenery](https://scnry.app/VVH0V6C8H8b)** on the headset, pick **Kamehameha Wave** from the menu, and go. nothing to set up, you just need the free [Scenery app](https://apps.apple.com/app/id6472496817).
+
+if the page tells you to open it on an iPhone or iPad, ignore that. this one only works on Apple Vision Pro.
+
+## how it got made
+
 i vibe coded this on a sunday afternoon with Claude plugged into Scenery's MCP beta. no libraries, no repos, just one script. i'm learning this stuff in public, not a pro dev, so expect some weird bits in the code.
 
 ## how to do a kamehameha
@@ -27,7 +35,7 @@ you don't have to shout, it's not listening. but you're very much invited to.
 
 Too slow to reach your hip, or hold the full charge too long, and it resets to KA.
 
-**Apple Vision Pro only.** once it's set up (below), load it up on the headset and it plays. it doesn't work on iPhone, and it doesn't work properly on Mac.
+**Apple Vision Pro only.** [load it up on the headset](https://scnry.app/VVH0V6C8H8b) and it plays. it doesn't work on iPhone, and it doesn't work properly on Mac.
 
 ## what's in here
 
@@ -38,7 +46,9 @@ Too slow to reach your hip, or hold the full charge too long, and it resets to K
 | `media/` | the demo clip and GIF |
 | `sfx_gen.py` | makes those sounds from scratch with plain Python, nothing to install |
 
-## setup
+## build your own
+
+Just want to play it? Use the [Scenery link](https://scnry.app/VVH0V6C8H8b). This part is for making your own version.
 
 It won't run straight from the download. The script points at materials, sounds and events that live inside a Scenery project, so you make your own and paste in their IDs. They're all grouped at the top of `kamehameha.js` under **Set these up first**.
 
