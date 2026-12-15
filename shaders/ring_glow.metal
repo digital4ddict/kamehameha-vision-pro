@@ -1,35 +1,37 @@
-// Ring glow: the rings that pulse out of your hands while you charge and fire.
-// Patches of white heat drift round an icy blue ring, with a few bright sparks racing through them.
+// Kamehameha Ring Glow: the charge ring round the big words and the rings that ripple out of your hands,
+// painted as electric blue light. The rings themselves are built by kamehameha.js.
+// Bright bands chase round each ring, sparks crackle, and it burns hotter on pulse (ready to fire).
+// uv.x runs round the ring, and uv1.y = 1 on the soft halo.
+// Additive: black is invisible, so the halo reads as glow round the solid line.
 //
-// For a Scenery custom shader material. It needs one parameter:
-//   pulse   float, default 0   extra heat, from 0 to 1. Leave it at 0 for the look in the demo clip.
-//
-// This is a rebuild made to match the demo clip, not the original from the Scenery project,
-// and it hasn't been tested on a headset yet.
+// Scenery material settings: lighting unlit, blend additive, tone mapping off
+// Parameters (in order):
+//   glow   float  default 1.2  range 0..4
+//   pulse  float  default 0    range 0..1   the script drives this one
 
 Surface surface(SurfaceContext context, Parameters parameters) {
     Surface surface;
-    float time = context.time;
-    float a = context.uv.x * 6.2831853;                  // uv.x runs once round the ring
-    float pulse = saturate(parameters.pulse);
+    float t = context.time;
+    float u = context.uv.x;
+    bool halo = context.uv1.y > 0.5;
+    float facing = saturate(abs(dot(normalize(context.normal), normalize(context.viewDirection))));
 
-    // Every wave fits a whole number of times round the ring, so there is never a seam.
-    float heat = 0.5 + 0.26 * sin(a * 2.0 + time * 1.7)
-                     + 0.20 * sin(a * 3.0 - time * 2.3 + 1.3)
-                     + 0.12 * sin(a * 7.0 + time * 4.1 + 2.6);
-    heat = smoothstep(0.30, 0.80, heat);
+    float3 blue = float3(0.18, 0.72, 1.0);
+    float3 ice = float3(0.85, 0.96, 1.0);
+    // Three bright bands chasing clockwise, plus crackling sparks.
+    float chase = pow(0.5 + 0.5 * sin((u * 3.0 - t * (1.4 + 1.2 * parameters.pulse)) * 2.0 * M_PI_F), 10.0);
+    float spark = pow(noise(float3(u * 40.0, t * 3.0, 1.7)), 6.0) * 2.5;
+    float hot = chase + spark + parameters.pulse * (0.6 + 0.4 * sin(t * 18.0));
+    float3 col = mix(blue, ice, saturate(hot * 0.6));
 
-    // Sparks: short bright arcs, one going each way.
-    float spark = pow(0.5 + 0.5 * sin(a - time * 5.0), 40.0)
-                + pow(0.5 + 0.5 * sin(a + time * 3.4 + 2.1), 60.0);
-
-    // At full charge the whole ring beats.
-    float beat = pulse * (0.45 + 0.25 * sin(time * 9.0));
-    heat = saturate(heat + spark * 0.8 + beat);
-
-    float3 ice = float3(0.36, 0.86, 1.0);
-    float3 white = float3(1.0, 1.0, 1.0);
-    surface.emissiveColor = mix(ice, white, heat) * (1.0 + 0.8 * heat + 0.6 * pulse);   // above 1 so bloom picks it up
-    surface.opacity = 1.0;
+    if (halo) {
+        // Soft glow: brightest where it faces you, fading to nothing at its edges.
+        float k = pow(facing, 2.0) * (0.22 + 0.25 * hot) * parameters.glow;
+        surface.emissiveColor = blue * k;   // dim, so it reads as a soft edge even where drawn solid
+        surface.opacity = saturate(k);
+        return surface;
+    }
+    surface.emissiveColor = min(col * parameters.glow * (1.5 + hot), float3(3.0));
+    surface.opacity = saturate((0.6 + 0.4 * pow(facing, 0.7)) * (0.85 + 0.4 * hot));
     return surface;
 }

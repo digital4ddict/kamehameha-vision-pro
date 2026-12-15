@@ -54,7 +54,7 @@ If you work in XR, spatial computing or gesture design, these are the parts you 
 | File | What it is |
 | --- | --- |
 | `kamehameha.js` | The full experience in one Scenery script |
-| `shaders/ring_glow.metal` | The glow on the rings that pulse out of your hands |
+| `shaders/ring_glow.metal` | The glow on the charge ring and the rings that pulse out of your hands |
 | `sfx/` | 11 sounds: gather, charge, hold, blast, beam, beam end and 5 chimes |
 | `sfx_gen.py` | Generates those sounds in plain Python, with nothing to install |
 | `media/` | The demo clip and GIF |
@@ -77,11 +77,15 @@ You'll need:
 | `CORE_MAT` | Near-white, glowing |
 | `ENERGY_MAT` | Electric blue, glowing |
 | `BEAM_CORE_MAT` | Pale electric blue, glowing |
-| `RING_MAT` | The rings that pulse out of your hands |
+| `RING_MAT` | Electric blue with bright bands running round it, for the charge ring and the rings that pulse out of your hands |
 
-`RING_MAT` uses a custom shader. Create a custom shader material in Scenery, add the code from [`shaders/ring_glow.metal`](shaders/ring_glow.metal), and give it one float parameter called `pulse`, set to 0.
+`RING_MAT` uses a custom shader:
 
-> **Note:** This shader is a rebuild made to match the demo clip, not the original from my project, and it hasn't been tested on the headset yet. If it causes problems, use the same ID as `ENERGY_MAT` and the rings will be plain blue.
+1. Create a custom shader material in Scenery and paste in [`shaders/ring_glow.metal`](shaders/ring_glow.metal).
+2. Set lighting to unlit, blending to additive, and turn tone mapping off.
+3. Add two float parameters in this order: `glow` (default 1.2, range 0 to 4) and `pulse` (default 0, range 0 to 1). The script controls `pulse`, so the charge ring burns hotter when you're ready to fire.
+
+If you'd rather skip the shader, use the same ID as `ENERGY_MAT` and the rings will be plain blue.
 
 ### 2. Add the sounds
 
