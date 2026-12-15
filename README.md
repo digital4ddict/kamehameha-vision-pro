@@ -2,6 +2,8 @@
 
 Put your wrists together, pull back to your hip, charge, and push. An energy beam fires out of your real hands, and when you move them around, the beam moves with you.
 
+It's a mixed reality experience for visionOS, controlled entirely by hand tracking, with no controllers or buttons. I made it in [Scenery](https://scenery.app) with Claude.
+
 ![Two hands pushed forward with wrists together, firing a bright cyan energy beam on Apple Vision Pro, with HAAAA! floating above](media/kamehameha.gif)
 
 **[Download the full clip with sound](https://github.com/digital4ddict/kamehameha-vision-pro/raw/main/media/kamehameha-demo.mp4)** (MP4, 18 seconds, recorded on Apple Vision Pro)
@@ -29,9 +31,11 @@ It tracks your hands, not your voice, so shouting is optional. It is encouraged,
 
 ## How it was made
 
-I vibe coded this in a Sunday afternoon, using Claude connected to the Scenery MCP beta. It's a single script with no external libraries. I'm a creative technologist learning in public, and this is my first open-source project, so feedback is welcome.
+I vibe coded this in a Sunday afternoon, using Claude connected to the Scenery MCP beta. It's a single script with no external libraries. I'm a creative technologist learning in public, and this is my first open-source project, so feedback is welcome. [Open an issue](https://github.com/digital4ddict/kamehameha-vision-pro/issues) or message me using the links at the bottom.
 
 ### How it works
+
+If you work in XR, spatial computing or gesture design, these are the parts you might want to borrow.
 
 **Reading your hands.** Each palm is the average position of the wrist and the index, middle and little finger knuckles. The script measures how far forward, how low and how far apart your hands are, relative to your head. That tells it which step you're on. It also scales to your height, so shorter people can do it too.
 
