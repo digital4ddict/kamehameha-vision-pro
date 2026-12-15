@@ -8,7 +8,7 @@ It's a mixed reality experience for visionOS, controlled entirely by hand tracki
 
 ![Two hands pushed forward with wrists together, firing a bright cyan energy beam on Apple Vision Pro, with HAAAA! floating above](media/kamehameha.gif)
 
-**[Download the full clip with sound](https://github.com/digital4ddict/kamehameha-vision-pro/raw/main/media/kamehameha-demo.mp4)** (MP4, 18 seconds, recorded on Apple Vision Pro)
+**[Download the full clip with sound](https://github.com/digital4ddict/kamehameha-vision-pro/raw/main/media/kamehameha-demo.mp4)** (MP4, 18 seconds, recorded on Apple Vision Pro) or **[watch how I made it](https://www.instagram.com/reel/Dg43J2_Iv1o/)** (Instagram, 1 minute)
 
 ## Try it on your Vision Pro
 
@@ -32,6 +32,8 @@ Spread your hands a little for a bigger wave, or drop them to stop. If you take 
 It tracks your hands, not your voice, so shouting is optional. It is encouraged, though.
 
 ## How it was made
+
+**[Watch the 1-minute video](https://www.instagram.com/reel/Dg43J2_Iv1o/)**, where I explain how I connected Claude to Scenery and walk through each move.
 
 I vibe coded this in a Sunday afternoon, using Claude connected to the Scenery MCP beta. It's a single script with no external libraries. I'm a creative technologist learning in public, and this is my first open-source project, so feedback is welcome. [Open an issue](https://github.com/digital4ddict/kamehameha-vision-pro/issues) or message me using the links at the bottom.
 
